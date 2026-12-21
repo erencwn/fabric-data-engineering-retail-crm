@@ -2,10 +2,9 @@
 
 Miuul Microsoft Fabric Bootcamp kapsamında geliştirdiğimiz proje. İki parçası var:
 
-- **Retail (perakende) kısmı:** Yerel bir SQL Server'daki perakende satış verisini ve birkaç CSV / Excel dosyasını Microsoft Fabric'e taşıyan, Bronze, Silver ve Gold katmanlarından geçiren ve üzerine Direct Lake çalışan bir semantic model kuran yapı. Bu kısmı 12 ders boyunca eğitmenimizle birlikte, adım adım kurduk.
-- **CRM kısmı:** Bitirme ödevi olarak bu yapının üzerine benim eklediğim bölüm. CRM verisini (lead, fırsat, aktivite) aynı katmanlardan geçirdim, satışla ilişkilendirdim ve raporu 3 sayfa olacak şekilde yeniden düzenledim.
+- **Retail:** Yerel bir SQL Server'daki perakende satış verisini ve birkaç CSV / Excel dosyasını Microsoft Fabric'e taşıyan, Bronze, Silver ve Gold katmanlarından geçiren ve üzerine Direct Lake çalışan bir semantic model kuran yapı. Bu kısmı 12 ders boyunca eğitmenimizle birlikte, adım adım kurduk.
 
-> **English summary:** An end-to-end data engineering project on Microsoft Fabric. Retail sales data from an on-prem SQL Server plus CSV/Excel files is ingested with a metadata-driven pipeline, refined through a medallion architecture (Bronze, Silver, Gold) with PySpark notebooks, modeled as a Direct Lake star schema and reported in Power BI. A CRM extension (leads, opportunities, activities) links the sales funnel to realized sales. The retail part was built together with our instructor over 12 sessions of the bootcamp; the CRM extension is my capstone work on top of it.
+- **CRM kısmı:** Bitirme ödevi olarak bu yapının üzerine benim eklediğim bölüm. CRM verisini (lead, fırsat, aktivite) aynı katmanlardan geçirdim, satışla ilişkilendirdim ve raporu 3 sayfa olacak şekilde yeniden düzenledim.
 
 ![Summary sayfası](report/screenshots/01_summary.png)
 
