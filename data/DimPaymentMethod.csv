@@ -1,0 +1,6 @@
+﻿PaymentMethodID,PaymentCode,PaymentMethodName,PaymentGroup,IsElectronic
+1,CREDIT_CARD,Kredi Kartı,Kart,1
+2,DEBIT_CARD,Banka Kartı,Kart,1
+3,TRANSFER,Havale / EFT,Banka Transferi,1
+4,CASH,Nakit,Nakit,0
+5,DIGITAL_WALLET,Dijital Cüzdan,Dijital Ödeme,1

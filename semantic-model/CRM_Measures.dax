@@ -1,0 +1,241 @@
+// CRM ölçüleri - SM_RETAIL_ANALYTICS / _Measures tablosu
+// Mevcut ölçüler: [Total Sales], [Net Sales], [Net Gross Profit], [Return Rate %]
+
+// ---------- CRM\Lead ----------
+
+Total Leads =
+COUNTROWS ( gld_factcrmlead )
+
+Converted Leads =
+CALCULATE (
+    [Total Leads],
+    KEEPFILTERS ( gld_factcrmlead[LeadStatus] = "Converted" )
+)
+
+// Lead varsa ama hiç dönüşmemişse 0%, lead hiç yoksa BLANK
+Lead Conversion % =
+DIVIDE ( COALESCE ( [Converted Leads], 0 ), [Total Leads] )
+
+
+// ---------- CRM\Opportunity ----------
+
+Total Opportunities =
+COUNTROWS ( gld_factcrmopportunity )
+
+Won Opportunities =
+CALCULATE (
+    [Total Opportunities],
+    KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Won" )
+)
+
+Lost Opportunities =
+CALCULATE (
+    [Total Opportunities],
+    KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Lost" )
+)
+
+Open Opportunities =
+CALCULATE (
+    [Total Opportunities],
+    KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Open" )
+)
+
+// Sonuçlanmış fırsatlar, kazanma oranının paydası
+Closed Opportunities =
+CALCULATE (
+    [Total Opportunities],
+    KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] IN { "Won", "Lost" } )
+)
+
+// Won / (Won + Lost). Açık fırsatlar henüz sonuçlanmadığı için paydaya girmiyor
+Opportunity Win Rate % =
+DIVIDE ( COALESCE ( [Won Opportunities], 0 ), [Closed Opportunities] )
+
+// Açık fırsatların beklenen tutarı
+Open Pipeline Amount =
+CALCULATE (
+    SUM ( gld_factcrmopportunity[ExpectedAmount] ),
+    KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Open" )
+)
+
+
+// ---------- CRM\Activity ----------
+
+CRM Activities =
+COUNTROWS ( gld_factcrmactivity )
+
+
+// ---------- CRM\Sales ----------
+
+// Kazanılan fırsatların gerçekleşen satışı (Gold'daki RealizedSalesAmount)
+// Kapanış tarihi = satış tarihi, Total Sales ile aynı takvimde olsun diye pasif ClosedDate ilişkisi kullanılıyor
+// CRM tablolarında ürün / mağaza / kanal / ödeme bilgisi yok, bu boyutlarla filtrelenince BLANK dönüyor
+CRM Attributed Sales =
+VAR UnrelatedFilter =
+    ISCROSSFILTERED ( gld_dimproduct )
+        || ISCROSSFILTERED ( gld_dimstore )
+        || ISCROSSFILTERED ( gld_dimsaleschannel )
+        || ISCROSSFILTERED ( gld_dimpaymentmethod )
+RETURN
+    IF (
+        NOT UnrelatedFilter,
+        CALCULATE (
+            SUM ( gld_factcrmopportunity[RealizedSalesAmount] ),
+            USERELATIONSHIP ( gld_factcrmopportunity[ClosedDate], gld_dimdate[Date] )
+        )
+    )
+
+CRM Sales Share % =
+VAR UnrelatedFilter =
+    ISCROSSFILTERED ( gld_dimproduct )
+        || ISCROSSFILTERED ( gld_dimstore )
+        || ISCROSSFILTERED ( gld_dimsaleschannel )
+        || ISCROSSFILTERED ( gld_dimpaymentmethod )
+RETURN
+    IF (
+        NOT UnrelatedFilter,
+        DIVIDE ( COALESCE ( [CRM Attributed Sales], 0 ), [Total Sales] )
+    )
+
+
+// ---------- CRM\Sales (mevcut ölçülerin CRM siparişleri için hali) ----------
+// Kazanılan fırsatların OrderID'leri satış ve iade tablolarına TREATAS ile uygulanıyor.
+// Sipariş listesi seçilirken tarih filtresi kaldırılıyor, tarih filtresini satış / iade tarafı kendisi uyguluyor.
+
+CRM Net Sales =
+VAR CRMOrders =
+    CALCULATETABLE (
+        VALUES ( gld_factcrmopportunity[OrderID] ),
+        KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Won" ),
+        REMOVEFILTERS ( gld_dimdate )
+    )
+RETURN
+    CALCULATE (
+        [Net Sales],
+        TREATAS ( CRMOrders, gld_factsales[OrderID] ),
+        TREATAS ( CRMOrders, gld_factreturns[OrderID] )
+    )
+
+CRM Net Gross Profit =
+VAR CRMOrders =
+    CALCULATETABLE (
+        VALUES ( gld_factcrmopportunity[OrderID] ),
+        KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Won" ),
+        REMOVEFILTERS ( gld_dimdate )
+    )
+RETURN
+    CALCULATE (
+        [Net Gross Profit],
+        TREATAS ( CRMOrders, gld_factsales[OrderID] ),
+        TREATAS ( CRMOrders, gld_factreturns[OrderID] )
+    )
+
+CRM Return Rate % =
+VAR CRMOrders =
+    CALCULATETABLE (
+        VALUES ( gld_factcrmopportunity[OrderID] ),
+        KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Won" ),
+        REMOVEFILTERS ( gld_dimdate )
+    )
+RETURN
+    CALCULATE (
+        [Return Rate %],
+        TREATAS ( CRMOrders, gld_factsales[OrderID] ),
+        TREATAS ( CRMOrders, gld_factreturns[OrderID] )
+    )
+
+
+// ---------- Rapor sayfası için eklenenler ----------
+
+// CRM\Opportunity
+// Tüm fırsatların beklenen tutarı (durum ayrımı yok)
+Opportunity Expected Amount =
+SUM ( gld_factcrmopportunity[ExpectedAmount] )
+
+// Matristeki Win Rate kolonunun yazı rengi. Eşikler: %80 ve üzeri yeşil, %60 ve üzeri turuncu, altı kırmızı
+Win Rate Color =
+VAR Rate = [Opportunity Win Rate %]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( Rate ), "#94A3B8",
+        Rate >= 0.8, "#15803D",
+        Rate >= 0.6, "#D97706",
+        "#C2410C"
+    )
+
+
+// CRM\Activity
+// Aktivite başına düşen satış. Aktivite sayısı ile satış tutarını aynı satırda okumak için
+Sales per CRM Activity =
+DIVIDE ( [Total Sales], [CRM Activities] )
+
+
+// CRM\Sales
+// Kazanılan fırsatların beklenen tutarı. CRM Attributed Sales ile aynı takvimde (ClosedDate) okunuyor,
+// böylece beklenen - gerçekleşen karşılaştırması aynı ay / yıl üzerinden yapılabiliyor
+Won Expected Amount =
+VAR UnrelatedFilter =
+    ISCROSSFILTERED ( gld_dimproduct )
+        || ISCROSSFILTERED ( gld_dimstore )
+        || ISCROSSFILTERED ( gld_dimsaleschannel )
+        || ISCROSSFILTERED ( gld_dimpaymentmethod )
+RETURN
+    IF (
+        NOT UnrelatedFilter,
+        CALCULATE (
+            SUM ( gld_factcrmopportunity[ExpectedAmount] ),
+            KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Won" ),
+            USERELATIONSHIP ( gld_factcrmopportunity[ClosedDate], gld_dimdate[Date] )
+        )
+    )
+
+// Gerçekleşen satış / beklenen tutar
+CRM Realization % =
+DIVIDE ( [CRM Attributed Sales], [Won Expected Amount] )
+
+// CRM sayfasındaki dinamik özet metni. Slicer seçimine göre kendini güncelliyor
+CRM Insight =
+VAR Leads = [Total Leads]
+VAR Opps = [Total Opportunities]
+VAR ConvRate = [Lead Conversion %]
+VAR WinRate = [Opportunity Win Rate %]
+VAR CRMSales = [CRM Attributed Sales]
+VAR Share = [CRM Sales Share %]
+VAR OpenCount = COALESCE ( [Open Opportunities], 0 )
+VAR Pipeline = COALESCE ( [Open Pipeline Amount], 0 )
+VAR WinStatus =
+    SWITCH (
+        TRUE (),
+        ISBLANK ( WinRate ), "Veri Yok",
+        WinRate >= 0.8, "Güçlü",
+        WinRate >= 0.6, "İzlenmeli",
+        "Zayıf"
+    )
+// Dönüşüm oranı en yüksek lead kaynağı (eşitlik varsa hepsi yazılıyor)
+VAR BestSource =
+    CONCATENATEX (
+        TOPN (
+            1,
+            FILTER (
+                ALLSELECTED ( gld_factcrmlead[LeadSource] ),
+                NOT ISBLANK ( [Total Leads] )
+            ),
+            [Lead Conversion %], DESC
+        ),
+        gld_factcrmlead[LeadSource],
+        ", ",
+        gld_factcrmlead[LeadSource], ASC
+    )
+RETURN
+    IF (
+        ISBLANK ( Leads ) && ISBLANK ( Opps ),
+        "Seçili filtrelerde CRM verisi yok.",
+        "Potansiyel müşteri: " & FORMAT ( Leads, "#,##0" )
+            & " | Dönüşüm: " & FORMAT ( ConvRate, "0.0%" )
+            & " | Fırsat kazanma: " & FORMAT ( WinRate, "0.0%" ) & " - " & WinStatus
+            & " | CRM kaynaklı satış: " & FORMAT ( CRMSales, "#,##0" )
+            & " | Satış payı: " & FORMAT ( Share, "0.0%" )
+            & " | Açık fırsat: " & FORMAT ( OpenCount, "#,##0" ) & " adet / " & FORMAT ( Pipeline, "#,##0" )
+            & " | En iyi kaynak: " & BestSource
+    )
