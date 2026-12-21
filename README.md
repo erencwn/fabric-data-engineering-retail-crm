@@ -229,9 +229,3 @@ Veri sentetik olduğu için buradaki sonuçlar gerçek bir iş kararı için de�
 4. Fabric'te Bronze, Silver ve Gold Lakehouse'larını oluştur. `data` klasöründeki dosyaları Bronze Lakehouse'un `Files` alanına yükle.
 5. Notebook'ları içeri al. Silver notebook'larında varsayılan Lakehouse Silver, Gold notebook'larında Gold olmalı. Notebook'lardaki workspace adını kendi workspace'ine göre değiştir.
 6. Pipeline'ı 5. bölümdeki sırayla kur ve çalıştır. Kurarken `fabric/` klasöründeki tanımlara bakabilirsin.
-
-## Notlar
-
-- Eğitim ortamında workspace'i Git'e bağlama yetkim yoktu. Pipeline, dataflow, lakehouse, notebook, semantic model ve rapor tanımlarını Fabric REST API'sinden (item definition) tek tek alıp `fabric/` klasörüne koydum. Format, Git entegrasyonunun yazdığıyla aynı. Ayrıntılar: [`fabric/README.md`](fabric/README.md).
-- CRM dışındaki kısım 12 ders boyunca eğitmenimizle birlikte yapıldı: kaynak tablolar, metadata tablosu, iki pipeline, Dataflow Gen2, `NB_Silver` ve `NB_Gold` notebook'ları, semantic modelin perakende tarafı ve temel ölçüler. `sql/01_source_tables` ve `sql/02_crm_tables` altındaki script'ler de eğitimde verilen script'ler.
-- Benim eklediklerim: `CRM_Silver_NB` ve `CRM_Gold_NB` notebook'ları, pipeline'daki CRM adımları, modeldeki CRM ilişkileri ve ölçüleri, metadata otomasyonu (yeni tabloyu yakalayan DDL trigger'ı, `usp_ETL_SyncSourceConfig` ve `usp_ETL_SetActive` procedure'leri) ve raporun üç sayfalık son hali. Rapor, eğitimde hazırladığımız `Retail_Analytics` raporunu temel alıyor.
