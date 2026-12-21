@@ -1,0 +1,118 @@
+table gld_factcrmactivity
+	lineageTag: 7649fc59-e2af-4073-bff7-80eca378c0a5
+	sourceLineageTag: [dbo].[gld_factcrmactivity]
+
+	column ActivityID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0eb59e96-83da-4604-a0a4-f3c7889785b9
+		sourceLineageTag: ActivityID
+		summarizeBy: count
+		sourceColumn: ActivityID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b60c1dbe-dc74-40e2-9b9f-56f49bd9fa3b
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActivityDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 9490a99b-969b-44ca-b220-0f4d0c7205d5
+		sourceLineageTag: ActivityDate
+		summarizeBy: none
+		sourceColumn: ActivityDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActivityType
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 43dda999-17ba-48d7-bba6-0659355d6017
+		sourceLineageTag: ActivityType
+		summarizeBy: none
+		sourceColumn: ActivityType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActivityResult
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9600bb94-45d2-49fd-bc51-abe125065073
+		sourceLineageTag: ActivityResult
+		summarizeBy: none
+		sourceColumn: ActivityResult
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActivityYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0e15647a-6008-4a0b-a7bc-61fcac340601
+		sourceLineageTag: ActivityYear
+		summarizeBy: sum
+		sourceColumn: ActivityYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActivityMonthNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 42cc3ccc-4e30-4307-9df4-967e07804372
+		sourceLineageTag: ActivityMonthNo
+		summarizeBy: sum
+		sourceColumn: ActivityMonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActivityYearMonth
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 12125d0e-dbbb-40d0-8172-a9bf0224a342
+		sourceLineageTag: ActivityYearMonth
+		summarizeBy: none
+		sourceColumn: ActivityYearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsCompleted
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 877d24bc-af08-486f-bd92-8aaf36787474
+		sourceLineageTag: IsCompleted
+		summarizeBy: sum
+		sourceColumn: IsCompleted
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gld_factcrmactivity = entity
+		mode: directLake
+		source
+			entityName: gld_factcrmactivity
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

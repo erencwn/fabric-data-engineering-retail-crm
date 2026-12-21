@@ -1,0 +1,270 @@
+table gld_factcrmopportunity
+	lineageTag: f41021ba-bd31-4e48-8cbd-a97677ba418d
+	sourceLineageTag: [dbo].[gld_factcrmopportunity]
+
+	column OpportunityID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6d314bef-533c-42c8-b035-fcd14321a77d
+		sourceLineageTag: OpportunityID
+		summarizeBy: count
+		sourceColumn: OpportunityID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c080803d-3401-401c-acd9-4beec4810402
+		sourceLineageTag: LeadID
+		summarizeBy: count
+		sourceColumn: LeadID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: aae38438-dbe1-44f2-9b4e-98ee5d2ecc95
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 81295717-dfcb-4d52-9767-b94f47f5fc88
+		sourceLineageTag: CreatedDate
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClosedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: af8fb082-3fbe-4065-9bf7-063cba093dc1
+		sourceLineageTag: ClosedDate
+		summarizeBy: none
+		sourceColumn: ClosedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpportunityStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e92d2668-326a-4539-a55d-5d6a81084753
+		sourceLineageTag: OpportunityStatus
+		summarizeBy: none
+		sourceColumn: OpportunityStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWon
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 89617c03-daef-42d2-9af0-95cb7f3c99dd
+		sourceLineageTag: IsWon
+		summarizeBy: sum
+		sourceColumn: IsWon
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsLost
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 250f1382-c8b6-4f6c-a375-8d8353c42a08
+		sourceLineageTag: IsLost
+		summarizeBy: sum
+		sourceColumn: IsLost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOpen
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6398810a-27bb-4a4c-97bb-4166bb692841
+		sourceLineageTag: IsOpen
+		summarizeBy: sum
+		sourceColumn: IsOpen
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpectedAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 3f89c044-fe0a-4027-8ea3-b274fd3c919c
+		sourceLineageTag: ExpectedAmount
+		summarizeBy: sum
+		sourceColumn: ExpectedAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 954d0702-1a3f-4b70-abaa-8d4e78fa2c07
+		sourceLineageTag: OrderID
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOrderMatched
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4a7315db-fee0-4d4a-b2ec-08e980c7c428
+		sourceLineageTag: IsOrderMatched
+		summarizeBy: sum
+		sourceColumn: IsOrderMatched
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RealizedSalesAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 48ce315c-0b64-41a0-a88c-f7219ce56ee0
+		sourceLineageTag: RealizedSalesAmount
+		summarizeBy: sum
+		sourceColumn: RealizedSalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RealizedReturnAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 1a62e671-85ec-443f-96c5-9175815d363e
+		sourceLineageTag: RealizedReturnAmount
+		summarizeBy: sum
+		sourceColumn: RealizedReturnAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetRealizedAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 3f5d70ea-8868-4ca0-a5be-30f07b22401b
+		sourceLineageTag: NetRealizedAmount
+		summarizeBy: sum
+		sourceColumn: NetRealizedAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RealizedQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 785b3558-dbc3-482b-8372-1a6c5c6faa99
+		sourceLineageTag: RealizedQuantity
+		summarizeBy: sum
+		sourceColumn: RealizedQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderLineCount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 12b41aee-4654-4874-9d90-e46a4cf6e068
+		sourceLineageTag: OrderLineCount
+		summarizeBy: sum
+		sourceColumn: OrderLineCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysToClose
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a38ef4fb-a0c5-4e37-bb01-90bfc700b7e6
+		sourceLineageTag: DaysToClose
+		summarizeBy: sum
+		sourceColumn: DaysToClose
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3f18ac27-fe61-4e67-9000-a0660e2c4e15
+		sourceLineageTag: CreatedYear
+		summarizeBy: sum
+		sourceColumn: CreatedYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedMonthNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: be9e7fcc-8040-4050-9434-fd3d37383242
+		sourceLineageTag: CreatedMonthNo
+		summarizeBy: sum
+		sourceColumn: CreatedMonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedYearMonth
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e02b963e-b9fd-4a62-b3e0-70a263f80c7d
+		sourceLineageTag: CreatedYearMonth
+		summarizeBy: none
+		sourceColumn: CreatedYearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gld_factcrmopportunity = entity
+		mode: directLake
+		source
+			entityName: gld_factcrmopportunity
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

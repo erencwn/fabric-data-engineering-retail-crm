@@ -1,0 +1,77 @@
+relationship 54afa6e4-7200-419f-c1dd-8e13b884a61d
+	fromColumn: gld_factsales.StoreID
+	toColumn: gld_dimstore.StoreID
+
+relationship 69fef6e4-4e09-2fb1-587f-be315aba0921
+	fromColumn: gld_factsales.CustomerID
+	toColumn: gld_dimcustomer.CustomerID
+
+relationship 01087f75-fc97-9dd8-803b-692764eb4827
+	fromColumn: gld_factsales.SalesChannelID
+	toColumn: gld_dimsaleschannel.SalesChannelID
+
+relationship e7a8fcb7-5c2a-428f-de6d-8c252bb24ef9
+	fromColumn: gld_factsales.PaymentMethodID
+	toColumn: gld_dimpaymentmethod.PaymentMethodID
+
+relationship 376f3986-5a3a-2059-c8fa-89d12d993524
+	fromColumn: gld_factsales.SaleDate
+	toColumn: gld_dimdate.Date
+
+relationship 68bc4531-0c61-377c-37ec-b26d1681cc54
+	fromColumn: gld_factsales.ProductID
+	toColumn: gld_dimproduct.ProductID
+
+relationship 1a364d95-d8a7-ba20-9d79-550d9e1b7759
+	fromColumn: gld_factreturns.CustomerID
+	toColumn: gld_dimcustomer.CustomerID
+
+relationship 3395e187-64b9-2991-bd4a-591c34bee186
+	fromColumn: gld_factreturns.StoreID
+	toColumn: gld_dimstore.StoreID
+
+relationship e66fcda9-05d6-84c7-9977-bf13d2e1c503
+	fromColumn: gld_factreturns.SalesChannelID
+	toColumn: gld_dimsaleschannel.SalesChannelID
+
+relationship 71bf5dba-e67f-02f6-12de-319dde127ffb
+	fromColumn: gld_factreturns.PaymentMethodID
+	toColumn: gld_dimpaymentmethod.PaymentMethodID
+
+relationship baf2f32b-a427-1ba4-e755-5e2181f4a553
+	fromColumn: gld_factreturns.ReturnDate
+	toColumn: gld_dimdate.Date
+
+relationship ca14a54f-dbb7-bee1-d749-184ae8c273a4
+	fromColumn: gld_factreturns.ProductID
+	toColumn: gld_dimproduct.ProductID
+
+relationship 29c5e3fa-b5dc-ff8a-eb60-0195f07f75ad
+	fromColumn: gld_factcrmopportunity.CustomerID
+	toColumn: gld_dimcustomer.CustomerID
+
+relationship 1e65052b-c8df-a5f2-af75-eddb62674123
+	fromColumn: gld_factcrmactivity.CustomerID
+	toColumn: gld_dimcustomer.CustomerID
+
+relationship ddbd697f-3d77-5261-86f1-22584a3dd992
+	fromColumn: gld_factcrmlead.LeadDate
+	toColumn: gld_dimdate.Date
+
+relationship e06318df-edf4-30d9-0bd4-2a18da4a1a50
+	fromColumn: gld_factcrmopportunity.CreatedDate
+	toColumn: gld_dimdate.Date
+
+relationship 2e7a7555-5b80-f274-b8e0-d16909e48f72
+	fromColumn: gld_factcrmactivity.ActivityDate
+	toColumn: gld_dimdate.Date
+
+relationship 8f16876f-ed13-3282-3d9a-ae556894f470
+	isActive: false
+	fromColumn: gld_factcrmopportunity.ClosedDate
+	toColumn: gld_dimdate.Date
+
+relationship d0ccaed5-329c-18ed-5896-20b14c187ac4
+	fromColumn: gld_factcrmlead.CustomerID
+	toColumn: gld_dimcustomer.CustomerID
+

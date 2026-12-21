@@ -1,0 +1,102 @@
+table gld_dimcustomer
+	lineageTag: 9600f4b8-7c94-4b15-8e75-c8ac94351345
+	sourceLineageTag: [dbo].[gld_dimcustomer]
+
+	column CustomerID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8b85ba79-303f-46ee-9910-213d072edfc2
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a474dde5-377d-4d74-856f-3cbf481c0aa9
+		sourceLineageTag: CustomerName
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 05146d7b-6e89-4661-a3ac-933411082e2f
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: aca14a78-b38a-4e1f-90b3-3d85e9420c9e
+		sourceLineageTag: Segment
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegistrationDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 87f717e3-6615-4dd2-bdbc-63fdfa931d7a
+		sourceLineageTag: RegistrationDate
+		summarizeBy: none
+		sourceColumn: RegistrationDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegistrationYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e7d1219b-6c63-4210-9957-d4ac2ae41719
+		sourceLineageTag: RegistrationYear
+		summarizeBy: sum
+		sourceColumn: RegistrationYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegistrationMonthNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 68a446ae-a204-44c7-b5a8-d51b6bd4a4f8
+		sourceLineageTag: RegistrationMonthNo
+		summarizeBy: sum
+		sourceColumn: RegistrationMonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegistrationYearMonth
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d90d7647-c870-4f72-877e-2cd6d1bb3173
+		sourceLineageTag: RegistrationYearMonth
+		summarizeBy: none
+		sourceColumn: RegistrationYearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gld_dimcustomer = entity
+		mode: directLake
+		source
+			entityName: gld_dimcustomer
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,183 @@
+table gld_dimdate
+	lineageTag: 2a478fd0-dea2-4d60-8614-9711f594153d
+	sourceLineageTag: [dbo].[gld_dimdate]
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 777c736b-ccc4-43a3-8219-932aeeb7e8ab
+		sourceLineageTag: DateKey
+		summarizeBy: count
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		sourceProviderType: date
+		lineageTag: e52d529c-0cf1-46d2-a9a4-bd502b005018
+		sourceLineageTag: Date
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = DataType
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8ec8c09e-3f5c-47ed-9f13-f2a78726d535
+		sourceLineageTag: Year
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 426f1b89-0be2-4da1-8c98-2dd00ec14dad
+		sourceLineageTag: QuarterNo
+		summarizeBy: sum
+		sourceColumn: QuarterNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0761efa7-0fe6-4c5e-8836-4058d104c362
+		sourceLineageTag: MonthNo
+		summarizeBy: sum
+		sourceColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3bbc09fe-49a4-4785-8898-09e5dfeb72b3
+		sourceLineageTag: MonthName
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNo
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0d272170-1c5b-4b39-acc3-50ffe54efc9e
+		sourceLineageTag: DayNo
+		summarizeBy: sum
+		sourceColumn: DayNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 527ad008-0510-4e0c-aeda-439d7509aae1
+		sourceLineageTag: WeekNo
+		summarizeBy: sum
+		sourceColumn: WeekNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0e55684b-7331-428d-b7ed-647bb822a06c
+		sourceLineageTag: YearMonth
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3d774a28-7f82-4eac-b8e7-a3f83f45ad66
+		sourceLineageTag: DayOfWeekNo
+		summarizeBy: sum
+		sourceColumn: DayOfWeekNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNameTR
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2f86f217-8fbb-4bd5-bfb5-07f0c2103381
+		sourceLineageTag: DayNameTR
+		summarizeBy: none
+		sourceColumn: DayNameTR
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 28e3389f-b919-417e-ae47-e367cba81d12
+		sourceLineageTag: IsWeekend
+		summarizeBy: sum
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsMonthStart
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ff3a32ff-153b-40dd-b723-beceab2c4b19
+		sourceLineageTag: IsMonthStart
+		summarizeBy: sum
+		sourceColumn: IsMonthStart
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsMonthEnd
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7c7ddc78-3c24-4d40-9814-73ecd2fefa8b
+		sourceLineageTag: IsMonthEnd
+		summarizeBy: sum
+		sourceColumn: IsMonthEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearQuarter
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ea24aca3-6f24-4e61-87ea-fa7feaaae7b4
+		sourceLineageTag: YearQuarter
+		summarizeBy: none
+		sourceColumn: YearQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gld_dimdate = entity
+		mode: directLake
+		source
+			entityName: gld_dimdate
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,79 @@
+table gld_dimproduct
+	lineageTag: 21856fcb-a099-4964-a842-c50f1fb3ec2e
+	sourceLineageTag: [dbo].[gld_dimproduct]
+
+	column ProductID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 90d159ab-ed96-44e5-8779-2b0e25d180aa
+		sourceLineageTag: ProductID
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d190a80c-4cfa-4038-b231-f696dc073fd7
+		sourceLineageTag: ProductName
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4277f3e4-e256-4c06-8a47-15e9976e235a
+		sourceLineageTag: CategoryName
+		summarizeBy: none
+		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrandName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5c680692-710b-40ef-961e-44b2c0848746
+		sourceLineageTag: BrandName
+		summarizeBy: none
+		sourceColumn: BrandName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrandNameNormalized
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 43b701cd-cd5f-4f6f-913e-db30fb6608b8
+		sourceLineageTag: BrandNameNormalized
+		summarizeBy: none
+		sourceColumn: BrandNameNormalized
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 882c42c2-1ae9-4bbd-9ed9-389b45d0357d
+		sourceLineageTag: UnitCost
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition gld_dimproduct = entity
+		mode: directLake
+		source
+			entityName: gld_dimproduct
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

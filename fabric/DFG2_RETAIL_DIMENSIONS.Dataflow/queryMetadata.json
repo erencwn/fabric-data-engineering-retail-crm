@@ -1,0 +1,40 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "DFG2_RETAIL_DIMENSIONS",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "Bronze_DimSalesChannel_DataDestination": {
+      "queryId": "fc720e89-4819-4241-8366-6b7ab064b1d8",
+      "queryName": "Bronze_DimSalesChannel_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "bronze_DimPaymentMethod": {
+      "queryId": "11b3522f-5af9-4599-bd7f-1b18827e784f",
+      "queryName": "bronze_DimPaymentMethod",
+      "loadEnabled": false
+    },
+    "bronze_DimPaymentMethod_DataDestination": {
+      "queryId": "6ed9969e-eb71-4cc6-b9ce-32031b011d2f",
+      "queryName": "bronze_DimPaymentMethod_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "bronze_DimSalesChannel": {
+      "queryId": "5917d32e-136c-48b0-8865-78625b7d5db0",
+      "queryName": "bronze_DimSalesChannel",
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"a187253a-01fb-4c42-9631-b379b97a692f\",\"DatasourceId\":\"dd695113-1f1d-4188-a927-e641bab49cd0\"}"
+    }
+  ]
+}

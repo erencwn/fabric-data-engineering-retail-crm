@@ -1,0 +1,613 @@
+table _Measures
+	lineageTag: 0d25fb3f-6e9c-4b00-936f-eddc25422f13
+
+	measure 'Total Sales' = SUM(gld_factsales[SalesAmount])
+		lineageTag: 552434d3-4b4f-4744-af16-a2c209041efa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Returns' =
+			
+			SUM( 'gld_factreturns'[ReturnAmount] )
+		lineageTag: 057414f5-9e49-4332-b77e-f33b650db1f3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Cost' =
+			
+			SUM(gld_factsales[CostAmount])
+		lineageTag: 195a3dc5-0012-462b-8d2f-ecd0485f96e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Order Count' = DISTINCTCOUNT(gld_factsales[OrderID])
+		formatString: 0
+		lineageTag: 254ea331-7ad8-4be0-9345-9ec357ae0779
+
+	measure 'Return Count' = DISTINCTCOUNT(gld_factreturns[ReturnID])
+		formatString: 0
+		lineageTag: 1a3cce13-b2ae-419d-90e8-9aa2dd437050
+
+	measure 'Returned Cost' = SUM( gld_factreturns[ReturnCostAmount] )
+		lineageTag: dd7d04f5-a9ff-4e55-9b38-c448e892941e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Sales' = [Total Sales] - [Total Returns] - [Total Discount Sales]
+		lineageTag: b404ae08-cab3-43fa-b4ca-7e6a5e0187b9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Cost' = [Total Cost] - [Returned Cost]
+		lineageTag: d2f4dc2b-d545-4b5a-821e-3c29064e2ec9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Gross Profit' = [Net Sales] - [Net Cost]
+		lineageTag: ff4cbbcf-a8f6-4fb6-9de3-04d374d4f486
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Gross Margin %' = DIVIDE ( [Net Gross Profit], [Net Sales] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 32f1383b-c720-4112-88fe-4c1947c006fd
+
+	measure 'Return Rate %' = DIVIDE([Total Returns], [Total Sales])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8b0d8c77-0440-492f-9fc1-510e3c67ea4d
+
+	measure 'Cost Amount Measure' = SUMX(gld_factsales,gld_factsales[Quantity]*gld_factsales[UnitCost])
+		lineageTag: 83ac16a3-b66c-4a04-84b4-44246a9daca4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category Share' =
+			
+			
+			VAR SecilenCiro = CALCULATE([Total Sales], YEAR(gld_dimdate[Date] < NOW()))
+			VAR KategoriToplam = CALCULATE([Total Sales],REMOVEFILTERS(gld_dimproduct[CategoryName]))
+			
+			RETURN
+			 DIVIDE(SecilenCiro, KategoriToplam)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c5f0cc9f-a70f-4f02-8f32-f415541306bd
+
+	measure 'TotalSales YTD' = CALCULATE([Total Sales],DATESYTD(gld_dimdate[Date]))
+		lineageTag: ac092300-ba69-4650-8972-9684995966cc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TotalSales LY' = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(gld_dimdate[Date]))
+		lineageTag: 3074441a-cb8d-4dbb-ba0b-6d93cbe7f904
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TotalSales LY %' = DIVIDE([Total Sales], [TotalSales LY])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9a311169-8f9c-438a-aaa4-6b8999b820f5
+
+	measure 'TotalSales LM' = CALCULATE([Total Sales], DATEADD(gld_dimdate[Date], -1,MONTH))
+		lineageTag: 5c40e93c-34a8-4156-b4c5-aba4d2a8e51c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TotalSales LM Diff' = [Total Sales] - [TotalSales LM]
+		lineageTag: e13097f2-cbb1-4b4f-9ca1-416a7f714cd5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TotalSales L90D' = CALCULATE([Total Sales], DATEADD(gld_dimdate[Date], -90, DAY))
+		lineageTag: bcd54c09-9dcb-4a2b-931d-e6e24dcf0579
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Today = TODAY()
+		formatString: General Date
+		lineageTag: 2b513c7f-1fd2-4af6-b43d-531524b375e6
+
+	measure NOW = NOW()
+		formatString: General Date
+		lineageTag: 15078a28-8445-4fdc-a501-f7e423e7fb00
+
+	measure 'Total Discount Sales' = SUM(gld_factsales[DiscountAmount])
+		lineageTag: aa033a14-2126-47ca-9e9a-6ea577c7384b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Customers' = DISTINCTCOUNT(gld_factsales[CustomerID])
+		formatString: 0
+		lineageTag: ba9945d4-e070-4802-a998-0627cf0eecc5
+
+	measure 'Net Sales per Customer' = DIVIDE([Net Sales], [Active Customers])
+		lineageTag: a1910733-ad52-497d-896f-6501419a321b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Discount Rate %' = ```
+			DIVIDE( 
+			    [Total Discount Sales],
+			    [Total Gross Sales Amount]
+			    )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e66fbd87-3c17-4a7b-93e0-fbf22e209601
+
+	measure 'Total Gross Sales Amount' = SUM(gld_factsales[GrossSalesAmount])
+		lineageTag: b51ac6a3-ff88-4643-aea5-58f3f259de3a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Segment Sales Share %' =
+			DIVIDE(
+			    [Net Sales],
+			        CALCULATE([Net Sales], ALLSELECTED(gld_dimcustomer[Segment]))
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a9f5a472-0f82-42b3-866c-56c50074c877
+
+	measure 'Segment Profit Share %' =
+			
+			DIVIDE([Net Gross Profit],
+			CALCULATE([Net Gross Profit],ALLSELECTED(gld_dimcustomer[Segment]))
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6c14ebb2-8afe-4465-a3f9-db5cdbf02ee3
+
+	measure 'Customer Sales Rank' =
+			
+			IF(
+			    ISINSCOPE(
+			        gld_dimcustomer[CustomerID]
+			    ),
+			    RANKX(
+			        ALLSELECTED(
+			            gld_dimcustomer[CustomerID]
+			        ),
+			        [Net Sales],
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			)
+		formatString: 0
+		lineageTag: deb5f25e-5a5a-4c40-8232-fc99d71217f1
+
+	measure 'Top 20% Customer Sales' =
+			
+			VAR CustomerBase =
+			    ADDCOLUMNS (
+			        ALLSELECTED (
+			            'gld_DimCustomer'[CustomerID]
+			        ),
+			        "@NetSales",
+			        CALCULATE ( [Net Sales] )
+			    )
+			
+			VAR CustomerCount =
+			    COUNTROWS ( CustomerBase )
+			
+			VAR TopCustomerCount =
+			    ROUNDUP ( CustomerCount * 0.20, 0 )
+			
+			VAR TopCustomers =
+			    TOPN (
+			        TopCustomerCount,
+			        CustomerBase,
+			        [@NetSales], DESC,
+			        'gld_DimCustomer'[CustomerID], ASC
+			    )
+			
+			RETURN
+			    SUMX (
+			        TopCustomers,
+			        [@NetSales]
+			    )
+		lineageTag: 3e516ea8-4732-4162-a2dd-051273edf3d3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top 20% Customer Share %' = ```
+			
+			DIVIDE(
+			    [Top 20% Customer Sales],
+			    [Net Sales]
+			)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c2d951f9-e098-45cc-8825-28d496030495
+
+	measure 'Return Risk Status' =
+			
+			VAR Sales = [Total Sales]
+			VAR Rate = [Return Rate %]
+			
+			RETURN
+			SWITCH (
+			    TRUE(),
+			    ISBLANK ( Sales ) || Sales = 0,
+			        "Veri Yok",
+			    Rate >= 0.05,
+			        "Yüksek Risk",
+			    Rate >= 0.02,
+			        "İzlenmeli",
+			    "Düşük Risk"
+			)
+		lineageTag: 6a9aa886-65ad-45b6-bd30-b585e6c62a50
+
+	measure 'Return Risk Color' =
+			
+			SWITCH (
+			    [Return Risk Status],
+			    "Yüksek Risk", "#C2410C",
+			    "İzlenmeli", "#D97706",
+			    "Düşük Risk", "#15803D",
+			    "#94A3B8"
+			)
+		lineageTag: 2f697914-d03d-41ca-9303-085d505e998b
+
+	measure 'Sales Growth YoY %' =
+			
+			VAR CurrentSales = [Total Sales]
+			VAR PreviousSales = [TotalSales LY]
+			
+			RETURN
+			IF (
+			    NOT ISBLANK ( PreviousSales )
+			        && PreviousSales <> 0,
+			    DIVIDE (
+			        CurrentSales - PreviousSales,
+			        PreviousSales
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b1fa6f8d-9f40-4e08-bebb-911d24b6350f
+
+	measure 'Executive Insight' =
+			
+			VAR NetSalesValue = [Net Sales]
+			VAR ProfitMargin = [Net Gross Margin %]
+			VAR ReturnRate = [Return Rate %]
+			
+			VAR SelectedSegment =
+			    SELECTEDVALUE (
+			        'gld_DimCustomer'[Segment],
+			        "Tüm Segmentler"
+			    )
+			
+			VAR RiskStatus = [Return Risk Status]
+			
+			RETURN
+			"Seçili müşteri grubu: "
+			    & SelectedSegment
+			    & " | Net satış: "
+			    & FORMAT ( NetSalesValue, "#,##0" )
+			    & " | Tahmini brüt kâr marjı: "
+			    & FORMAT ( ProfitMargin, "0.0%" )
+			    & " | Parasal iade oranı: "
+			    & FORMAT ( ReturnRate, "0.0%" )
+			    & " | İade risk seviyesi: "
+			    & RiskStatus
+		lineageTag: 7cf8ec9e-9b98-4336-8e71-980f0dfba30c
+
+	measure 'Total Leads' =
+			
+			COUNTROWS ( gld_factcrmlead )
+		formatString: 0
+		displayFolder: CRM\Lead
+		lineageTag: 9de8049b-ae23-4fce-bfd9-d2efac9573f8
+
+	measure 'Converted Leads' =
+			
+			CALCULATE (
+			    [Total Leads],
+			    KEEPFILTERS ( gld_factcrmlead[LeadStatus] = "Converted" )
+			)
+		formatString: 0
+		displayFolder: CRM\Lead
+		lineageTag: 335f9802-6890-4938-aaed-7ab5ea8cb693
+
+	measure 'Lead Conversion %' =
+			
+			DIVIDE ( COALESCE ( [Converted Leads], 0 ), [Total Leads] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CRM\Lead
+		lineageTag: b54d63f4-6989-41e8-918c-b43a4daf6a45
+
+	measure 'Total Opportunities' =
+			
+			COUNTROWS ( gld_factcrmopportunity )
+		formatString: 0
+		displayFolder: CRM\Opportunity
+		lineageTag: 04c4e399-a4ad-42d5-89e4-61d51ced0f16
+
+	measure 'Won Opportunities' =
+			
+			CALCULATE (
+			    [Total Opportunities],
+			    KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Won" )
+			)
+		formatString: 0
+		displayFolder: CRM\Opportunity
+		lineageTag: 1762890f-64b9-4e66-bde7-4b31b17288b1
+
+	measure 'Closed Opportunities' =
+			
+			CALCULATE (
+			    [Total Opportunities],
+			    KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] IN { "Won", "Lost" } )
+			)
+		formatString: 0
+		displayFolder: CRM\Opportunity
+		lineageTag: d21376f7-5be8-4cdf-b148-c52e8ad35386
+
+	measure 'Opportunity Win Rate %' =
+			
+			DIVIDE ( COALESCE ( [Won Opportunities], 0 ), [Closed Opportunities] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CRM\Opportunity
+		lineageTag: 2c42638e-6412-4f87-b697-8c6ecc35bff4
+
+	measure 'CRM Activities' =
+			
+			COUNTROWS ( gld_factcrmactivity )
+		formatString: 0
+		displayFolder: CRM\Activity
+		lineageTag: 4b9b4b65-dc90-4329-99f8-87378e9672e3
+
+	measure 'CRM Attributed Sales' =
+			
+			VAR UnrelatedFilter =
+			    ISCROSSFILTERED ( gld_dimproduct )
+			        || ISCROSSFILTERED ( gld_dimstore )
+			        || ISCROSSFILTERED ( gld_dimsaleschannel )
+			        || ISCROSSFILTERED ( gld_dimpaymentmethod )
+			RETURN
+			    IF (
+			        NOT UnrelatedFilter,
+			        CALCULATE (
+			            SUM ( gld_factcrmopportunity[RealizedSalesAmount] ),
+			            USERELATIONSHIP ( gld_factcrmopportunity[ClosedDate], gld_dimdate[Date] )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: CRM\Sales
+		lineageTag: 8b51f728-33dc-43f8-b016-103658e7dc96
+
+	measure 'CRM Sales Share %' =
+			
+			VAR UnrelatedFilter =
+			    ISCROSSFILTERED ( gld_dimproduct )
+			        || ISCROSSFILTERED ( gld_dimstore )
+			        || ISCROSSFILTERED ( gld_dimsaleschannel )
+			        || ISCROSSFILTERED ( gld_dimpaymentmethod )
+			RETURN
+			    IF (
+			        NOT UnrelatedFilter,
+			        DIVIDE ( COALESCE ( [CRM Attributed Sales], 0 ), [Total Sales] )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CRM\Sales
+		lineageTag: f68c4c30-1c34-4aca-b9c8-d8dbf2cb4397
+
+	measure 'Lost Opportunities' =
+			
+			CALCULATE (
+			    [Total Opportunities],
+			    KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Lost" )
+			)
+		formatString: 0
+		displayFolder: CRM\Opportunity
+		lineageTag: 96d29c91-dbfa-443a-a653-df6eaee5b765
+
+	measure 'Open Opportunities' =
+			
+			CALCULATE (
+			    [Total Opportunities],
+			    KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Open" )
+			)
+		formatString: 0
+		displayFolder: CRM\Opportunity
+		lineageTag: 6774c04a-d8d8-4ec8-bc60-43fa2a07fdf8
+
+	measure 'Open Pipeline Amount' =
+			
+			CALCULATE (
+			    SUM ( gld_factcrmopportunity[ExpectedAmount] ),
+			    KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Open" )
+			)
+		formatString: #,0
+		displayFolder: CRM\Opportunity
+		lineageTag: e41cb355-c52f-47cd-bf5c-f4cb6b77feac
+
+	measure 'CRM Net Sales' =
+			
+			VAR CRMOrders =
+			    CALCULATETABLE (
+			        VALUES ( gld_factcrmopportunity[OrderID] ),
+			        KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Won" ),
+			        REMOVEFILTERS ( gld_dimdate )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Net Sales],
+			        TREATAS ( CRMOrders, gld_factsales[OrderID] ),
+			        TREATAS ( CRMOrders, gld_factreturns[OrderID] )
+			    )
+		formatString: #,0
+		displayFolder: CRM\Sales
+		lineageTag: 74f457f2-7830-4d10-91f2-9cafa5e43e51
+
+	measure 'CRM Net Gross Profit' =
+			
+			VAR CRMOrders =
+			    CALCULATETABLE (
+			        VALUES ( gld_factcrmopportunity[OrderID] ),
+			        KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Won" ),
+			        REMOVEFILTERS ( gld_dimdate )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Net Gross Profit],
+			        TREATAS ( CRMOrders, gld_factsales[OrderID] ),
+			        TREATAS ( CRMOrders, gld_factreturns[OrderID] )
+			    )
+		formatString: #,0
+		displayFolder: CRM\Sales
+		lineageTag: c44ef2b1-a35c-4382-b761-a2cb6a78884e
+
+	measure 'CRM Return Rate %' =
+			
+			VAR CRMOrders =
+			    CALCULATETABLE (
+			        VALUES ( gld_factcrmopportunity[OrderID] ),
+			        KEEPFILTERS ( gld_factcrmopportunity[OpportunityStatus] = "Won" ),
+			        REMOVEFILTERS ( gld_dimdate )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Return Rate %],
+			        TREATAS ( CRMOrders, gld_factsales[OrderID] ),
+			        TREATAS ( CRMOrders, gld_factreturns[OrderID] )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CRM\Sales
+		lineageTag: 1e4e8c61-93eb-4761-8a18-01523181b797
+
+	measure 'Won Expected Amount' =
+			VAR UnrelatedFilter = ISCROSSFILTERED(gld_dimproduct) || ISCROSSFILTERED(gld_dimstore) || ISCROSSFILTERED(gld_dimsaleschannel) || ISCROSSFILTERED(gld_dimpaymentmethod)
+					RETURN
+						IF(
+							NOT UnrelatedFilter,
+							CALCULATE(
+								SUM(gld_factcrmopportunity[ExpectedAmount]),
+								KEEPFILTERS(gld_factcrmopportunity[OpportunityStatus] = "Won"),
+								USERELATIONSHIP(
+									gld_factcrmopportunity[ClosedDate],
+									gld_dimdate[Date]
+								)
+							)
+						)
+		formatString: #,0
+		displayFolder: CRM\Sales
+		lineageTag: 73cb19ee-cb6d-4af2-a9d2-14a7368d324a
+
+	measure 'CRM Realization %' =
+			DIVIDE(
+						[CRM Attributed Sales],
+						[Won Expected Amount]
+					)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CRM\Sales
+		lineageTag: 9aabd86d-3ff8-43ba-97a1-5471c24b5664
+
+	measure 'Opportunity Expected Amount' = SUM(gld_factcrmopportunity[ExpectedAmount])
+		formatString: #,0
+		displayFolder: CRM\Opportunity
+		lineageTag: f5061429-6647-486f-88b3-c485265f5f71
+
+	measure 'Sales per CRM Activity' =
+			DIVIDE(
+						[Total Sales],
+						[CRM Activities]
+					)
+		formatString: #,0.00
+		displayFolder: CRM\Activity
+		lineageTag: ccd191a6-d516-43ec-a2e8-135e8b564815
+
+	measure 'Win Rate Color' =
+			VAR Rate = [Opportunity Win Rate %]
+					RETURN
+						SWITCH(
+							TRUE(),
+							ISBLANK(Rate), "#94A3B8",
+							Rate >= 0.8, "#15803D",
+							Rate >= 0.6, "#D97706",
+							"#C2410C"
+						)
+		displayFolder: CRM\Opportunity
+		lineageTag: 3b7edd6b-5988-42e4-aa8c-8ac08b40b358
+
+	measure 'CRM Insight' =
+			VAR Leads = [Total Leads]
+					VAR Opps = [Total Opportunities]
+					VAR ConvRate = [Lead Conversion %]
+					VAR WinRate = [Opportunity Win Rate %]
+					VAR CRMSales = [CRM Attributed Sales]
+					VAR Share = [CRM Sales Share %]
+					VAR OpenCount = COALESCE(
+						[Open Opportunities],
+						0
+					)
+					VAR Pipeline = COALESCE(
+						[Open Pipeline Amount],
+						0
+					)
+					VAR WinStatus = SWITCH(
+						TRUE(),
+						ISBLANK(WinRate), "Veri Yok",
+						WinRate >= 0.8, "Güçlü",
+						WinRate >= 0.6, "İzlenmeli",
+						"Zayıf"
+					)
+					VAR BestSource = CONCATENATEX(
+						TOPN(
+							1,
+							FILTER(
+								ALLSELECTED(gld_factcrmlead[LeadSource]),
+								NOT ISBLANK([Total Leads])
+							),
+							[Lead Conversion %],
+							DESC
+						),
+						gld_factcrmlead[LeadSource],
+						", ",
+						gld_factcrmlead[LeadSource],
+						ASC
+					)
+					RETURN
+						IF(
+							ISBLANK(Leads) && ISBLANK(Opps),
+							"Seçili filtrelerde CRM verisi yok.",
+							"Potansiyel müşteri: " & FORMAT(
+								Leads,
+								"#,##0"
+							) & " | Dönüşüm: " & FORMAT(
+								ConvRate,
+								"0.0%"
+							) & " | Fırsat kazanma: " & FORMAT(
+								WinRate,
+								"0.0%"
+							) & " - " & WinStatus & " | CRM kaynaklı satış: " & FORMAT(
+								CRMSales,
+								"#,##0"
+							) & " | Satış payı: " & FORMAT(
+								Share,
+								"0.0%"
+							) & " | Açık fırsat: " & FORMAT(
+								OpenCount,
+								"#,##0"
+							) & " adet / " & FORMAT(
+								Pipeline,
+								"#,##0"
+							) & " | En iyi kaynak: " & BestSource
+						)
+		displayFolder: CRM\Sales
+		lineageTag: 05ccaff0-27f2-41aa-982b-8095cf8e1473
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 87eb226a-ecbd-4447-8302-4927b390a071
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = cf5ef1a973924a85b173d3c627956c51
+

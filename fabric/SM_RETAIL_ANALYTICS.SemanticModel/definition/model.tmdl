@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	collation: Latin1_General_100_BIN2_UTF8
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DatabaseQuery"]
+
+annotation PBI_ProTooling = ["WebModelingEdit","CalcGroup","DaxQueryView_Desktop","TMDLView_Desktop"]
+
+ref table gld_factsales
+ref table gld_factreturns
+ref table gld_dimstore
+ref table gld_dimproduct
+ref table gld_dimcustomer
+ref table gld_dimdate
+ref table gld_dimsaleschannel
+ref table gld_dimpaymentmethod
+ref table _Measures
+ref table gld_factcrmactivity
+ref table gld_factcrmopportunity
+ref table gld_factcrmlead
+

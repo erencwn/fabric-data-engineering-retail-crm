@@ -1,0 +1,101 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Copy data",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "@concat('SELECT * FROM [',pipeline().parameters.p_SourceSchema,'].[',pipeline().parameters.p_SourceTable,']')",
+              "type": "Expression"
+            },
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None",
+            "datasetSettings": {
+              "annotations": [],
+              "type": "SqlServerTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "FactSales",
+                "database": "MiuulRetailSource"
+              },
+              "externalReferences": {
+                "connection": "369df4e5-3e0a-4645-afbe-41a266d121b4"
+              }
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "Upsert",
+            "upsertSettings": {
+              "keys": {
+                "value": "@split(pipeline().parameters.p_KeyColumn, ',')",
+                "type": "Expression"
+              }
+            },
+            "applyVOrder": false,
+            "enableTimestampNtz": false,
+            "datasetSettings": {
+              "annotations": [],
+              "linkedService": {
+                "name": "MiuulLakeHouse_Bronze",
+                "properties": {
+                  "annotations": [],
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "workspaceId": "ad00ed1f-0c19-4eeb-906e-1aed8ef70df5",
+                    "artifactId": "2a81d452-6814-4448-b3fe-fa2dfe0b68cc",
+                    "rootFolder": "Tables"
+                  }
+                }
+              },
+              "type": "LakehouseTable",
+              "schema": [],
+              "typeProperties": {
+                "schema": "dbo",
+                "table": {
+                  "value": "@pipeline().parameters.p_TargetTable",
+                  "type": "Expression"
+                }
+              }
+            }
+          },
+          "enableStaging": false,
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "p_SourceSchema": {
+        "type": "string"
+      },
+      "p_SourceTable": {
+        "type": "string"
+      },
+      "p_TargetTable": {
+        "type": "string"
+      },
+      "p_KeyColumn": {
+        "type": "string"
+      }
+    }
+  }
+}

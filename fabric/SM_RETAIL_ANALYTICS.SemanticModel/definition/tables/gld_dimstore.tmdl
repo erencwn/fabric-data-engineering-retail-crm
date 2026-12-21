@@ -1,0 +1,110 @@
+table gld_dimstore
+	lineageTag: b1e90b7c-9c4d-40f9-b0d7-f597861e5445
+	sourceLineageTag: [dbo].[gld_dimstore]
+
+	column StoreID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: df723f43-252c-43ee-8f55-f5516bf1804b
+		sourceLineageTag: StoreID
+		summarizeBy: none
+		sourceColumn: StoreID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3acb3ebf-5adf-4ad2-a3c2-e05d6b5457e3
+		sourceLineageTag: StoreName
+		summarizeBy: none
+		sourceColumn: StoreName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: fefb8fcf-f067-4ed6-8ac0-efc0471e7173
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 40a57ad6-2ea5-41a8-880f-b32aa5cbef9d
+		sourceLineageTag: Region
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpeningDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 557fd0a7-7926-446e-927a-63ef830e6296
+		sourceLineageTag: OpeningDate
+		summarizeBy: none
+		sourceColumn: OpeningDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreLocation
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1abd4a23-7bde-4fdc-945f-347a77a6ee4c
+		sourceLineageTag: StoreLocation
+		summarizeBy: none
+		sourceColumn: StoreLocation
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpeningYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d263efed-936d-4018-b0f2-c72544d0df79
+		sourceLineageTag: OpeningYear
+		summarizeBy: sum
+		sourceColumn: OpeningYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpeningMonthNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0fe41cc3-b17e-474b-aeb6-abde824c67ff
+		sourceLineageTag: OpeningMonthNo
+		summarizeBy: sum
+		sourceColumn: OpeningMonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpeningYearMonth
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1b419917-72e9-4cde-9cf9-1ff6aa569b01
+		sourceLineageTag: OpeningYearMonth
+		summarizeBy: none
+		sourceColumn: OpeningYearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gld_dimstore = entity
+		mode: directLake
+		source
+			entityName: gld_dimstore
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

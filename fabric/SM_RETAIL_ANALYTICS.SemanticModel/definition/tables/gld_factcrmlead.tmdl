@@ -1,0 +1,128 @@
+table gld_factcrmlead
+	lineageTag: 988c0945-f7eb-40be-b8c3-7532ed3a1b02
+	sourceLineageTag: [dbo].[gld_factcrmlead]
+
+	column LeadID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: bbbdfb5a-8a82-4c63-ad39-6c0ed39ede80
+		sourceLineageTag: LeadID
+		summarizeBy: count
+		sourceColumn: LeadID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 04789c4f-4a84-4497-9b3e-a282dab8d303
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a72cba14-4f27-4c7e-8a8c-b27bb7a2c415
+		sourceLineageTag: LeadName
+		summarizeBy: none
+		sourceColumn: LeadName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadSource
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0af18956-adb8-4e32-82d0-e74dec792f6c
+		sourceLineageTag: LeadSource
+		summarizeBy: none
+		sourceColumn: LeadSource
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 0b55cfbd-eba3-404c-a568-cbb0704cd8a7
+		sourceLineageTag: LeadDate
+		summarizeBy: none
+		sourceColumn: LeadDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadStatus
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 460abbcb-44c1-4569-a1dc-fdbc81dd3967
+		sourceLineageTag: LeadStatus
+		summarizeBy: none
+		sourceColumn: LeadStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 47de2075-8e1b-4947-bd08-ee9b5103f520
+		sourceLineageTag: LeadYear
+		summarizeBy: sum
+		sourceColumn: LeadYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadMonthNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 572f1abd-78b7-4883-9b5d-ba9189762b60
+		sourceLineageTag: LeadMonthNo
+		summarizeBy: sum
+		sourceColumn: LeadMonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadYearMonth
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4fc598ef-2d0b-44fb-920d-6282976ca4cd
+		sourceLineageTag: LeadYearMonth
+		summarizeBy: none
+		sourceColumn: LeadYearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsConverted
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e92d2eaf-4c46-468e-8457-dd632285ded3
+		sourceLineageTag: IsConverted
+		summarizeBy: sum
+		sourceColumn: IsConverted
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gld_factcrmlead = entity
+		mode: directLake
+		source
+			entityName: gld_factcrmlead
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

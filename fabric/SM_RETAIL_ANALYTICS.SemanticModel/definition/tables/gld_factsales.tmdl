@@ -1,0 +1,260 @@
+table gld_factsales
+	lineageTag: ce1ca127-d4e2-4b84-8758-0effbf0659a6
+	sourceLineageTag: [dbo].[gld_factsales]
+
+	column ProductID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 14368914-6272-442d-834f-597c582a3bc5
+		sourceLineageTag: ProductID
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d370bbe3-7be4-486a-844f-913056debec4
+		sourceLineageTag: SalesID
+		summarizeBy: count
+		sourceColumn: SalesID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: c00932e8-9224-4be5-b5f5-698352d6bffd
+		sourceLineageTag: OrderID
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SaleDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: aebf79ad-609b-457e-87ce-de775f4192eb
+		sourceLineageTag: SaleDate
+		summarizeBy: none
+		sourceColumn: SaleDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2609cbac-e5eb-471b-b283-4755884f40af
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 86e4a5cd-42ec-4f6b-8e0b-93735ebac36c
+		sourceLineageTag: StoreID
+		summarizeBy: none
+		sourceColumn: StoreID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f4e50e79-6e4c-4150-9970-baf8f3b1f2b2
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 2389fa07-9847-495e-9220-8ee92744dd8b
+		sourceLineageTag: UnitPrice
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscountAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: dceaf1b0-145d-4f41-8905-c75ce1936a79
+		sourceLineageTag: DiscountAmount
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 86eb2ba1-35d5-4998-aae2-d52cd4cd9432
+		sourceLineageTag: SalesAmount
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossSalesAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 8bbfe085-8a8a-4b10-9844-f94c353aa708
+		sourceLineageTag: GrossSalesAmount
+		summarizeBy: sum
+		sourceColumn: GrossSalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 13c4017f-7c19-4995-bade-688fe6bb63ee
+		sourceLineageTag: SalesYear
+		summarizeBy: sum
+		sourceColumn: SalesYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesMonthNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9bb2b2e8-484f-4954-b763-51f2c472271c
+		sourceLineageTag: SalesMonthNo
+		summarizeBy: sum
+		sourceColumn: SalesMonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesQuarter
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 262ac315-1672-415e-9840-f3d07e0183ea
+		sourceLineageTag: SalesQuarter
+		summarizeBy: sum
+		sourceColumn: SalesQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesYearMonth
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 47cafdd4-3935-41ea-9f16-4a5336a0780b
+		sourceLineageTag: SalesYearMonth
+		summarizeBy: none
+		sourceColumn: SalesYearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 06aa5b7d-e53f-4fd3-842e-4bb8072d39b1
+		sourceLineageTag: UnitCost
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 0bca6a4c-b0c6-4762-88a0-3c7c174151cb
+		sourceLineageTag: CostAmount
+		summarizeBy: sum
+		sourceColumn: CostAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossProfitBeforeReturns
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 34d4377f-b91d-43d6-916a-3a7c795c73a7
+		sourceLineageTag: GrossProfitBeforeReturns
+		summarizeBy: sum
+		sourceColumn: GrossProfitBeforeReturns
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesChannelID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: bdc77308-1ba8-406d-beb1-b01a8386e317
+		sourceLineageTag: SalesChannelID
+		summarizeBy: none
+		sourceColumn: SalesChannelID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethodID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 972a2714-de58-4067-9e78-3407f204061d
+		sourceLineageTag: PaymentMethodID
+		summarizeBy: none
+		sourceColumn: PaymentMethodID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gld_factsales = entity
+		mode: directLake
+		source
+			entityName: gld_factsales
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

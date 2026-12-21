@@ -1,0 +1,243 @@
+table gld_factreturns
+	lineageTag: 5a52f3bd-b86e-4c64-b98e-be1b9eeeea0f
+	sourceLineageTag: [dbo].[gld_factreturns]
+
+	column SalesID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 91014251-d12f-4648-a282-ccb0d341adf7
+		sourceLineageTag: SalesID
+		summarizeBy: count
+		sourceColumn: SalesID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 79cf3257-6fcd-46cf-ae3c-89abca5ef9d6
+		sourceLineageTag: ReturnID
+		summarizeBy: count
+		sourceColumn: ReturnID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5ab25263-a20a-4ce8-807c-c63bd933fd66
+		sourceLineageTag: OrderID
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 846f2292-73db-4a63-bff6-943bc66664c3
+		sourceLineageTag: ReturnDate
+		summarizeBy: none
+		sourceColumn: ReturnDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginalSaleDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: c79ac8fb-db93-4c6f-aa04-de2949402d96
+		sourceLineageTag: OriginalSaleDate
+		summarizeBy: none
+		sourceColumn: OriginalSaleDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b19408bd-5fde-478b-8b11-20ff96abea38
+		sourceLineageTag: ProductID
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4b234ad8-d1de-4ac4-a789-d2f2be639584
+		sourceLineageTag: CustomerID
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 68200d2f-aabb-4719-a067-b260a4326037
+		sourceLineageTag: StoreID
+		summarizeBy: none
+		sourceColumn: StoreID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 68b0addb-cf06-4e56-abaa-efd9a1708527
+		sourceLineageTag: ReturnQuantity
+		summarizeBy: sum
+		sourceColumn: ReturnQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: fc2c8908-d785-4d68-a060-1c4689b742f6
+		sourceLineageTag: ReturnAmount
+		summarizeBy: sum
+		sourceColumn: ReturnAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DaysToReturn
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ece1a4a9-17ba-46b3-a125-c14cb1829073
+		sourceLineageTag: DaysToReturn
+		summarizeBy: sum
+		sourceColumn: DaysToReturn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnYear
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d459c512-1836-4a9a-a1f8-4bda5a50e1bd
+		sourceLineageTag: ReturnYear
+		summarizeBy: sum
+		sourceColumn: ReturnYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnMonthNo
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a4001b55-177f-4c86-9ec3-ec142862f93c
+		sourceLineageTag: ReturnMonthNo
+		summarizeBy: sum
+		sourceColumn: ReturnMonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnYearMonth
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 674fc2b2-3ed8-4427-948b-446c7789c2ac
+		sourceLineageTag: ReturnYearMonth
+		summarizeBy: none
+		sourceColumn: ReturnYearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesChannelID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 83ceda09-8187-49d5-a329-4f20c0000689
+		sourceLineageTag: SalesChannelID
+		summarizeBy: none
+		sourceColumn: SalesChannelID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethodID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ed2d191b-e1f8-4bcb-bf91-24eb82de3e1e
+		sourceLineageTag: PaymentMethodID
+		summarizeBy: none
+		sourceColumn: PaymentMethodID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnUnitCost
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: 6d1cca66-9f7a-4c0b-b8ff-3db7d299bd46
+		sourceLineageTag: ReturnUnitCost
+		summarizeBy: sum
+		sourceColumn: ReturnUnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReturnCostAmount
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: af906fa2-26b0-4771-a61c-7a7bbec90915
+		sourceLineageTag: ReturnCostAmount
+		summarizeBy: sum
+		sourceColumn: ReturnCostAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReturnProfitImpact
+		dataType: double
+		sourceProviderType: decimal(18, 2)
+		lineageTag: e9f33792-93d9-4cd8-831b-1e4ecfe85a43
+		sourceLineageTag: ReturnProfitImpact
+		summarizeBy: sum
+		sourceColumn: ReturnProfitImpact
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition gld_factreturns = entity
+		mode: directLake
+		source
+			entityName: gld_factreturns
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

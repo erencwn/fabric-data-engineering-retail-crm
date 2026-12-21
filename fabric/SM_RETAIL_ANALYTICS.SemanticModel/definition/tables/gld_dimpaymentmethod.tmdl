@@ -1,0 +1,68 @@
+table gld_dimpaymentmethod
+	lineageTag: 89c84623-3912-471c-9791-acbf0692bfad
+	sourceLineageTag: [dbo].[gld_dimpaymentmethod]
+
+	column PaymentMethodID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 94d1bf36-102b-4423-b088-f7b8dc69323b
+		sourceLineageTag: PaymentMethodID
+		summarizeBy: none
+		sourceColumn: PaymentMethodID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 15bf98e8-4e4f-475a-95b5-e104d192d25b
+		sourceLineageTag: PaymentCode
+		summarizeBy: none
+		sourceColumn: PaymentCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethodName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 283b433b-8636-4ad3-afb8-8d828d3e78d5
+		sourceLineageTag: PaymentMethodName
+		summarizeBy: none
+		sourceColumn: PaymentMethodName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 46eb81e1-3fb2-4a24-b7a3-ce4010205373
+		sourceLineageTag: PaymentGroup
+		summarizeBy: none
+		sourceColumn: PaymentGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsElectronic
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3aadd3dd-0a89-438d-8c6d-9a31e7fcb5a4
+		sourceLineageTag: IsElectronic
+		summarizeBy: sum
+		sourceColumn: IsElectronic
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gld_dimpaymentmethod = entity
+		mode: directLake
+		source
+			entityName: gld_dimpaymentmethod
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

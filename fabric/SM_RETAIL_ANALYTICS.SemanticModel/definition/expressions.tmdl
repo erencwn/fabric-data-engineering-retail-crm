@@ -1,0 +1,9 @@
+expression DatabaseQuery =
+		let
+		    database = Sql.Database("<SQL_ANALYTICS_ENDPOINT>", "85bf0d35-fe7e-40a1-8d9e-30fb40eefe7f")
+		in
+		    database
+	lineageTag: de81a6e4-5710-4aaa-b232-a8fa823edf71
+
+	annotation PBI_IncludeFutureArtifacts = False
+

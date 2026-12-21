@@ -1,0 +1,215 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "LK_SourceConfig",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": "SELECT SourceSchema, SourceTable, TargetTable, KeyColumn\nFROM dbo.ETL_SourceConfig\nWHERE IsActive = 1\nORDER BY LoadOrder",
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None"
+          },
+          "firstRowOnly": false,
+          "datasetSettings": {
+            "annotations": [],
+            "type": "SqlServerTable",
+            "schema": [],
+            "typeProperties": {
+              "database": "MiuulRetailSource"
+            },
+            "externalReferences": {
+              "connection": "369df4e5-3e0a-4645-afbe-41a266d121b4"
+            }
+          }
+        }
+      },
+      {
+        "name": "FE_SourceTables",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "LK_SourceConfig",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@activity('LK_SourceConfig').output.value",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "INV_RETAIL_INGES",
+              "type": "InvokePipeline",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "waitOnCompletion": false,
+                "operationType": "InvokeFabricPipeline",
+                "pipelineId": "9aafa43e-3e24-41f4-880c-92f37ce392d4",
+                "workspaceId": "ad00ed1f-0c19-4eeb-906e-1aed8ef70df5",
+                "parameters": {
+                  "p_SourceSchema": {
+                    "value": "@item().SourceSchema",
+                    "type": "Expression"
+                  },
+                  "p_SourceTable": {
+                    "value": "@item().SourceTable\n",
+                    "type": "Expression"
+                  },
+                  "p_TargetTable": {
+                    "value": "@item().TargetTable",
+                    "type": "Expression"
+                  },
+                  "p_KeyColumn": {
+                    "value": "@item().KeyColumn",
+                    "type": "Expression"
+                  }
+                }
+              },
+              "externalReferences": {
+                "connection": "09cbe556-497c-48e4-859b-ea783ddfb568"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "NB_Silver",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Excel_CSV_to_Bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "29c69b0f-e1b0-4374-99c6-1d2032b49406",
+          "workspaceId": "ad00ed1f-0c19-4eeb-906e-1aed8ef70df5"
+        }
+      },
+      {
+        "name": "Excel_CSV_to_Bronze",
+        "type": "RefreshDataflow",
+        "dependsOn": [
+          {
+            "activity": "FE_SourceTables",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "dataflowId": "5253f143-7de5-4bc7-83fa-58713ad394a2",
+          "workspaceId": "ad00ed1f-0c19-4eeb-906e-1aed8ef70df5",
+          "notifyOption": "NoNotification",
+          "dataflowType": "DataflowFabric",
+          "executeMashupQueriesOnly": true
+        }
+      },
+      {
+        "name": "NB_Gold",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "CRM_NB_Silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "342df32f-7c30-4453-b0b6-2c71bb44f5fe",
+          "workspaceId": "ad00ed1f-0c19-4eeb-906e-1aed8ef70df5"
+        }
+      },
+      {
+        "name": "CRM_NB_Silver",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "NB_Silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "7e57ca21-1ed1-41f1-b861-d0721cb123a7",
+          "workspaceId": "ad00ed1f-0c19-4eeb-906e-1aed8ef70df5"
+        }
+      },
+      {
+        "name": "CRM_NB_Gold",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "NB_Gold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "c35edee4-3117-4f42-901a-963388dfec03",
+          "workspaceId": "ad00ed1f-0c19-4eeb-906e-1aed8ef70df5"
+        }
+      }
+    ]
+  }
+}

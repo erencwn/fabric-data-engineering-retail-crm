@@ -1,0 +1,68 @@
+table gld_dimsaleschannel
+	lineageTag: cff0972e-55e7-4b9d-babb-9ec638996b93
+	sourceLineageTag: [dbo].[gld_dimsaleschannel]
+
+	column SalesChannelID
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a3372448-d319-4336-8c25-10999a0326cc
+		sourceLineageTag: SalesChannelID
+		summarizeBy: none
+		sourceColumn: SalesChannelID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChannelCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 26b450d2-f6fe-41a8-831d-e2eae47d9a8f
+		sourceLineageTag: ChannelCode
+		summarizeBy: none
+		sourceColumn: ChannelCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChannelName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 83fa6676-37f9-4e18-88ac-4fd43ad45b06
+		sourceLineageTag: ChannelName
+		summarizeBy: none
+		sourceColumn: ChannelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChannelGroup
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b19d2a17-7694-47a5-8684-1a7d78ea67c6
+		sourceLineageTag: ChannelGroup
+		summarizeBy: none
+		sourceColumn: ChannelGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDigital
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 85b482c3-91bb-4376-85f3-378ba10389a5
+		sourceLineageTag: IsDigital
+		summarizeBy: sum
+		sourceColumn: IsDigital
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gld_dimsaleschannel = entity
+		mode: directLake
+		source
+			entityName: gld_dimsaleschannel
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
