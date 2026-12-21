@@ -1,0 +1,8 @@
+# GitHub dil cubugu (Linguist) ayarlari
+
+# Notebook'larin ciktili kopyalari istatistige girmesin.
+# Ayni kod fabric/ altinda notebook-content.py olarak duruyor ve Python sayiliyor.
+notebooks/*.ipynb linguist-detectable=false
+
+# SQL Server script'leri PLpgSQL olarak algilanmasin.
+*.sql linguist-language=TSQL
