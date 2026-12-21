@@ -1,8 +1,11 @@
 # Microsoft Fabric ile Uçtan Uca Veri Mühendisliği: Retail Analytics ve CRM 360°
 
-Miuul Microsoft Fabric Bootcamp kapsamında geliştirdiğim proje. Yerel bir SQL Server'daki perakende satış verisini ve birkaç CSV / Excel dosyasını Microsoft Fabric'e taşıyıp Bronze, Silver ve Gold katmanlarından geçirdim. Üzerine Direct Lake çalışan bir semantic model ve 3 sayfalık bir Power BI raporu kurdum. Bitirme ödevinde de bu yapıya CRM verisini (lead, fırsat, aktivite) ekledim ve satışla ilişkilendirdim.
+Miuul Microsoft Fabric Bootcamp kapsamında geliştirdiğimiz proje. İki parçası var:
 
-> **English summary:** An end-to-end data engineering project on Microsoft Fabric. Retail sales data from an on-prem SQL Server plus CSV/Excel files is ingested with a metadata-driven pipeline, refined through a medallion architecture (Bronze, Silver, Gold) with PySpark notebooks, modeled as a Direct Lake star schema and reported in Power BI. A CRM extension (leads, opportunities, activities) links the sales funnel to realized sales.
+- **Retail (perakende) kısmı:** Yerel bir SQL Server'daki perakende satış verisini ve birkaç CSV / Excel dosyasını Microsoft Fabric'e taşıyan, Bronze, Silver ve Gold katmanlarından geçiren ve üzerine Direct Lake çalışan bir semantic model kuran yapı. Bu kısmı 12 ders boyunca eğitmenimizle birlikte, adım adım kurduk.
+- **CRM kısmı:** Bitirme ödevi olarak bu yapının üzerine benim eklediğim bölüm. CRM verisini (lead, fırsat, aktivite) aynı katmanlardan geçirdim, satışla ilişkilendirdim ve raporu 3 sayfa olacak şekilde yeniden düzenledim.
+
+> **English summary:** An end-to-end data engineering project on Microsoft Fabric. Retail sales data from an on-prem SQL Server plus CSV/Excel files is ingested with a metadata-driven pipeline, refined through a medallion architecture (Bronze, Silver, Gold) with PySpark notebooks, modeled as a Direct Lake star schema and reported in Power BI. A CRM extension (leads, opportunities, activities) links the sales funnel to realized sales. The retail part was built together with our instructor over 12 sessions of the bootcamp; the CRM extension is my capstone work on top of it.
 
 ![Summary sayfası](report/screenshots/01_summary.png)
 
@@ -230,4 +233,5 @@ Veri sentetik olduğu için buradaki sonuçlar gerçek bir iş kararı için de�
 ## Notlar
 
 - Eğitim ortamında workspace'i Git'e bağlama yetkim yoktu. Pipeline, dataflow, lakehouse, notebook, semantic model ve rapor tanımlarını Fabric REST API'sinden (item definition) tek tek alıp `fabric/` klasörüne koydum. Format, Git entegrasyonunun yazdığıyla aynı. Ayrıntılar: [`fabric/README.md`](fabric/README.md).
-- `sql/01_source_tables` ve `sql/02_crm_tables` altındaki script'ler eğitimde verilen script'ler. Trigger'lar, procedure'ler, CRM notebook'ları, CRM ölçüleri ve rapor tasarımı benim çalışmam.
+- CRM dışındaki kısım 12 ders boyunca eğitmenimizle birlikte yapıldı: kaynak tablolar, metadata tablosu, iki pipeline, Dataflow Gen2, `NB_Silver` ve `NB_Gold` notebook'ları, semantic modelin perakende tarafı ve temel ölçüler. `sql/01_source_tables` ve `sql/02_crm_tables` altındaki script'ler de eğitimde verilen script'ler.
+- Benim eklediklerim: `CRM_Silver_NB` ve `CRM_Gold_NB` notebook'ları, pipeline'daki CRM adımları, modeldeki CRM ilişkileri ve ölçüleri, metadata otomasyonu (yeni tabloyu yakalayan DDL trigger'ı, `usp_ETL_SyncSourceConfig` ve `usp_ETL_SetActive` procedure'leri) ve raporun üç sayfalık son hali. Rapor, eğitimde hazırladığımız `Retail_Analytics` raporunu temel alıyor.
