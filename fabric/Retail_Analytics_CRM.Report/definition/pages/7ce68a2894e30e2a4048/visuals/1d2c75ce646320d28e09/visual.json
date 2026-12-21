@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "1d2c75ce646320d28e09",
+  "position": {
+    "x": 24,
+    "y": 100,
+    "z": 0,
+    "height": 120,
+    "width": 1872,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Leads"
+                }
+              },
+              "queryRef": "_Measures.Total Leads",
+              "nativeQueryRef": "Total Leads"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Lead Conversion %"
+                }
+              },
+              "queryRef": "_Measures.Lead Conversion %",
+              "nativeQueryRef": "Lead Conversion %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Opportunities"
+                }
+              },
+              "queryRef": "_Measures.Total Opportunities",
+              "nativeQueryRef": "Total Opportunities"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Won Opportunities"
+                }
+              },
+              "queryRef": "_Measures.Won Opportunities",
+              "nativeQueryRef": "Won Opportunities"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Opportunity Win Rate %"
+                }
+              },
+              "queryRef": "_Measures.Opportunity Win Rate %",
+              "nativeQueryRef": "Opportunity Win Rate %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CRM Attributed Sales"
+                }
+              },
+              "queryRef": "_Measures.CRM Attributed Sales",
+              "nativeQueryRef": "CRM Attributed Sales"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CRM Sales Share %"
+                }
+              },
+              "queryRef": "_Measures.CRM Sales Share %",
+              "nativeQueryRef": "CRM Sales Share %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "CRM Activities"
+                }
+              },
+              "queryRef": "_Measures.CRM Activities",
+              "nativeQueryRef": "CRM Activities"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

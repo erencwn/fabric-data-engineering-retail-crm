@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+  "version": "4.0",
+  "datasetReference": {
+    "byConnection": {
+      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/Miuul_Student_2;initial catalog=SM_RETAIL_ANALYTICS;integrated security=ClaimsToken;semanticmodelid=d4b620ec-13cf-46bd-b4f5-e18429a8030a"
+    }
+  }
+}
